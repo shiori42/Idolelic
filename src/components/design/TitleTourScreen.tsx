@@ -182,7 +182,6 @@ export function TitleTourScreen({
     travelMode,
     origin: tourOriginLabel(effectiveOrigin, nearestStation),
   });
-  const isMulti = orderedSpots.length >= 2;
   const selectedCount = selectedSpots.length;
   const atMaxSelection =
     selectedCount >= GOOGLE_MAPS_MOBILE_MAX_STOPS &&
@@ -240,7 +239,8 @@ export function TitleTourScreen({
                 : null;
               const disableAdd =
                 !selected && selectedCount >= GOOGLE_MAPS_MOBILE_MAX_STOPS;
-              const disableRemove = selected && selectedCount <= 1;
+              // 最後の1件は外せないが、薄くしない（1か所タイトルでも複数と同じ見た目）
+              const stopLocked = selected && selectedCount <= 1;
               const inDayCourse = dayCourse?.suggestedStopNames.includes(
                 spot.name,
               );
@@ -275,12 +275,17 @@ export function TitleTourScreen({
                       )}
                       aria-pressed={selected}
                       aria-label={
-                        selected
-                          ? `${spot.name}をルートから外す`
-                          : `${spot.name}をルートに入れる`
+                        stopLocked
+                          ? `${spot.name}（ルートに必須）`
+                          : selected
+                            ? `${spot.name}をルートから外す`
+                            : `${spot.name}をルートに入れる`
                       }
-                      disabled={disableAdd || disableRemove}
-                      onClick={() => toggleStop(spot.id)}
+                      disabled={disableAdd}
+                      onClick={() => {
+                        if (stopLocked) return;
+                        toggleStop(spot.id);
+                      }}
                     >
                       {selected ? orderIndex : "−"}
                     </button>
@@ -288,8 +293,11 @@ export function TitleTourScreen({
                       <button
                         type="button"
                         className="mock-itinerary-toggle"
-                        disabled={disableAdd || disableRemove}
-                        onClick={() => toggleStop(spot.id)}
+                        disabled={disableAdd}
+                        onClick={() => {
+                          if (stopLocked) return;
+                          toggleStop(spot.id);
+                        }}
                       >
                         <p className="mock-itinerary-name">
                           {spot.name}
@@ -360,61 +368,59 @@ export function TitleTourScreen({
             </section>
           ) : null}
 
-          {isMulti ? (
-            <section className="mock-tour-side-block">
-              <p className="mock-section-label">出発地</p>
-              <div className="mock-mode-tabs mock-mode-tabs-2 mt-2">
-                <button
-                  type="button"
-                  className={cn(
-                    "mock-mode-tab",
-                    effectiveOrigin === "current" && "mock-mode-tab-active",
-                  )}
-                  onClick={() => setOriginKind("current")}
-                >
-                  現在地
-                </button>
-                <button
-                  type="button"
-                  className={cn(
-                    "mock-mode-tab",
-                    effectiveOrigin === "station" && "mock-mode-tab-active",
-                  )}
-                  onClick={() => setOriginKind("station")}
-                  disabled={!nearestStation}
-                >
-                  最寄り駅
-                  {nearestStation ? `（${nearestStation}）` : ""}
-                </button>
-              </div>
+          <section className="mock-tour-side-block">
+            <p className="mock-section-label">出発地</p>
+            <div className="mock-mode-tabs mock-mode-tabs-2 mt-2">
+              <button
+                type="button"
+                className={cn(
+                  "mock-mode-tab",
+                  effectiveOrigin === "current" && "mock-mode-tab-active",
+                )}
+                onClick={() => setOriginKind("current")}
+              >
+                現在地
+              </button>
+              <button
+                type="button"
+                className={cn(
+                  "mock-mode-tab",
+                  effectiveOrigin === "station" && "mock-mode-tab-active",
+                )}
+                onClick={() => setOriginKind("station")}
+                disabled={!nearestStation}
+              >
+                最寄り駅
+                {nearestStation ? `（${nearestStation}）` : ""}
+              </button>
+            </div>
 
-              <p className="mock-section-label" style={{ marginTop: "1rem" }}>
-                移動方法
-              </p>
-              <div className="mock-mode-tabs mock-mode-tabs-2 mt-2">
-                <button
-                  type="button"
-                  className={cn(
-                    "mock-mode-tab",
-                    travelMode === "walking" && "mock-mode-tab-active",
-                  )}
-                  onClick={() => setModeOverride("walking")}
-                >
-                  徒歩
-                </button>
-                <button
-                  type="button"
-                  className={cn(
-                    "mock-mode-tab",
-                    travelMode === "driving" && "mock-mode-tab-active",
-                  )}
-                  onClick={() => setModeOverride("driving")}
-                >
-                  車
-                </button>
-              </div>
-            </section>
-          ) : null}
+            <p className="mock-section-label" style={{ marginTop: "1rem" }}>
+              移動方法
+            </p>
+            <div className="mock-mode-tabs mock-mode-tabs-2 mt-2">
+              <button
+                type="button"
+                className={cn(
+                  "mock-mode-tab",
+                  travelMode === "walking" && "mock-mode-tab-active",
+                )}
+                onClick={() => setModeOverride("walking")}
+              >
+                徒歩
+              </button>
+              <button
+                type="button"
+                className={cn(
+                  "mock-mode-tab",
+                  travelMode === "driving" && "mock-mode-tab-active",
+                )}
+                onClick={() => setModeOverride("driving")}
+              >
+                車
+              </button>
+            </div>
+          </section>
 
           {atMaxSelection ? (
             <p className="mock-tour-footnote">

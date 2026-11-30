@@ -182,16 +182,16 @@ export function SpotsMap({
 
     if (showRouteLine && latLngs.length >= 2) {
       routeRef.current = L.polyline(latLngs, {
-        color: "#2f6b4f",
+        color: "#e85d8a",
         weight: 3,
-        opacity: 0.75,
+        opacity: 0.78,
         dashArray: "8 10",
       }).addTo(map);
     }
 
     try {
       if (latLngs.length === 1) {
-        map.setView(latLngs[0], 14, { animate: false });
+        map.setView(latLngs[0], 15, { animate: false });
       } else if (latLngs.length > 1) {
         map.fitBounds(L.latLngBounds(latLngs), {
           padding: compactControls ? [28, 28] : [48, 48],
