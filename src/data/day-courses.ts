@@ -573,6 +573,115 @@ export const DAY_COURSES: DayCourse[] = [
       "時間があれば立川の『バチェロレッテは終わらない』聖地も別日で",
     ],
   },
+  {
+    workTitle: "HAPPY PARTY NIGHT",
+    group: "神宿",
+    title: "品川・短時間コース",
+    summary:
+      "解散した神宿『HAPPY PARTY NIGHT』の撮影店を、品川港南口周辺で徒歩でつなぐ短めコース。店内は営業中のため外観巡礼を想定します。",
+    durationLabel: "徒歩 約45分〜1.5時間（昼食込みで半日）",
+    suggestedStopNames: [
+      "ビッグエコー品川港南口駅前店",
+      "ビッグエコー品川港南口中央店",
+    ],
+    lunch: [
+      {
+        name: "品川駅構内のフードコート",
+        place: "JR品川駅",
+        note: "天候を問わず使える。港南口スタート前後の腹ごしらえに。",
+        mapsQuery: "品川駅 フードコート",
+        budget: "目安 ¥800〜1,500",
+      },
+      {
+        name: "TREASURE DINING",
+        place: "アトレ品川",
+        note: "駅直結で選べるランチ。複数人でも使いやすい。",
+        mapsQuery: "TREASURE DINING アトレ品川",
+        budget: "目安 ¥1,200〜2,000",
+      },
+      {
+        name: "港南口のラーメン店街",
+        place: "品川港南口",
+        note: "聖地すぐそばでガッツリ食べたいとき。",
+        mapsQuery: "品川港南口 ラーメン",
+        budget: "目安 ¥900〜1,500",
+      },
+      {
+        name: "松屋 品川港南口店",
+        place: "港南口",
+        note: "予算を抑えたいときの定番。",
+        mapsQuery: "松屋 品川港南口店",
+        budget: "目安 ¥500〜900",
+      },
+      {
+        name: "エキュート品川",
+        place: "品川駅構内",
+        note: "軽食・持ち歩き向き。移動の合間に。",
+        mapsQuery: "エキュート品川",
+        budget: "目安 ¥600〜1,400",
+      },
+    ],
+    tips: [
+      "出発は品川駅港南口がおすすめ",
+      "店内撮影は営業の妨げにならないよう外観中心に",
+      "時間があれば渋谷の『星空帰り道』コースも別枠で",
+    ],
+  },
+  {
+    workTitle: "星空帰り道",
+    group: "神宿",
+    title: "渋谷・半日コース",
+    summary:
+      "スクランブルからセンター街、タワレコ渋谷店までをつなぐ街歩きコース。夜の雰囲気が曲の世界観に近いです。",
+    durationLabel: "徒歩 約1〜2時間（昼食込みで半日）",
+    suggestedStopNames: [
+      "渋谷スクランブル交差点",
+      "センター街入口（宇田川町）",
+      "タワーレコード渋谷店",
+    ],
+    lunch: [
+      {
+        name: "十割蕎麦 嵯峨谷 渋谷店",
+        place: "道玄坂",
+        note: "立ち食い十割そば。短時間で済ませたいとき。",
+        mapsQuery: "十割蕎麦 嵯峨谷 渋谷店",
+        budget: "目安 ¥500〜1,000",
+      },
+      {
+        name: "兆楽 宇田川町店",
+        place: "センター街・宇田川町",
+        note: "町中華でボリューム重視。センター街のすぐそば。",
+        mapsQuery: "兆楽 宇田川町店",
+        budget: "目安 ¥800〜1,500",
+      },
+      {
+        name: "Café&Meal MUJI 渋谷西武",
+        place: "西武渋谷店 2F",
+        note: "軽食・サラダ系。タワレコ周辺のあとに寄れる。",
+        mapsQuery: "Café&Meal MUJI 渋谷西武",
+        budget: "目安 ¥1,000〜1,800",
+      },
+      {
+        name: "中華可菜点心",
+        place: "渋谷サクラステージ 4F",
+        note: "駅直結で雨の日も安心。",
+        mapsQuery: "中華可菜点心 渋谷サクラステージ",
+        budget: "目安 ¥1,000〜1,500",
+      },
+      {
+        name: "SHIBUYA MEETS SHOKUBUNKA",
+        place: "渋谷スクランブルスクエア 13F",
+        note: "フードホール。複数メニューから選べる。",
+        mapsQuery: "SHIBUYA MEETS SHOKUBUNKA",
+        budget: "目安 ¥1,200〜2,000",
+      },
+    ],
+    tips: [
+      "出発は渋谷駅がおすすめ",
+      "夜の雰囲気を味わうなら日没前後も候補",
+      "『CONVERSATION FANCY』のビッグエコー渋谷も徒歩圏",
+    ],
+  },
 ];
 
 export function findDayCourse(

@@ -85,6 +85,21 @@ export function GuideScreen() {
       </section>
 
       <section>
+        <p className="mock-section-label">公開前の通し確認</p>
+        <MockCard>
+          <ol className="mt-0 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--mock-muted)]">
+            <li>
+              曲名一覧から作品を選び、旅程（リスト＋地図）→ Google
+              マップまで一通り開く。
+            </li>
+            <li>
+              屋外で「計測開始」し、歩数・GPSが途切れないか一度通しで確認する。
+            </li>
+          </ol>
+        </MockCard>
+      </section>
+
+      <section>
         <p className="mock-section-label">ログインについて</p>
         <MockCard>
           <p className="text-sm leading-relaxed text-[var(--mock-muted)]">

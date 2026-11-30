@@ -162,6 +162,8 @@ describe("nearestStationForTour", () => {
     expect(nearestStationForTour("Bye-Bye Show")).toBe("新浦安駅");
     expect(nearestStationForTour("LETTERS")).toBe("渋谷駅");
     expect(nearestStationForTour("僕たちは空を見る")).toBe("渋谷駅");
+    expect(nearestStationForTour("HAPPY PARTY NIGHT")).toBe("品川駅");
+    expect(nearestStationForTour("星空帰り道")).toBe("渋谷駅");
     expect(nearestStationForTour("世界には愛しかない")).toBe("旭川駅");
     expect(nearestStationForTour("その他")).toBeNull();
   });

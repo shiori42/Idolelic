@@ -37,6 +37,12 @@ describe("day courses", () => {
     expect(
       findDayCourse("Next Flight", "PASSPO☆")?.suggestedStopNames,
     ).toContain("羽田神社");
+    expect(
+      findDayCourse("HAPPY PARTY NIGHT", "神宿")?.suggestedStopNames,
+    ).toContain("ビッグエコー品川港南口駅前店");
+    expect(
+      findDayCourse("星空帰り道", "神宿")?.suggestedStopNames,
+    ).toContain("タワーレコード渋谷店");
   });
 
   it("ランチの地図URLを作れる", () => {

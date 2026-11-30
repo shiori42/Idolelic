@@ -74,6 +74,34 @@ export const kamiyadoMvLocations: SacredPlace[] = [
     region: "関東",
     workTitle: "星空帰り道",
   },
+  {
+    group: "神宿",
+    name: "渋谷スクランブル交差点",
+    prefecture: "東京都",
+    address: "東京都渋谷区道玄坂2丁目・宇田川町付近",
+    latitude: 35.6595,
+    longitude: 139.7005,
+    description:
+      "『星空帰り道』の夜の渋谷巡礼のハブ。タワレコ渋谷店やセンター街とあわせて回りやすい。",
+    era: "2010年代",
+    category: "MV",
+    region: "関東",
+    workTitle: "星空帰り道",
+  },
+  {
+    group: "神宿",
+    name: "センター街入口（宇田川町）",
+    prefecture: "東京都",
+    address: "東京都渋谷区宇田川町付近",
+    latitude: 35.66035,
+    longitude: 139.6989,
+    description:
+      "『星空帰り道』の街歩き動線上のポイント。スクランブルからタワレコ方面へつなぐ。",
+    era: "2010年代",
+    category: "MV",
+    region: "関東",
+    workTitle: "星空帰り道",
+  },
 ];
 
 export const KAMIYADO_MOCK_SPOTS = sacredPlacesToMockSpots(

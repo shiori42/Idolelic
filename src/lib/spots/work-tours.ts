@@ -43,6 +43,15 @@ const CURATED_SPOT_ORDER: Record<string, string[]> = {
     "旧三田川中学校",
   ],
   シルクハットパレード: ["Le CAVE STUDIO", "クリフサイド"],
+  "HAPPY PARTY NIGHT": [
+    "ビッグエコー品川港南口駅前店",
+    "ビッグエコー品川港南口中央店",
+  ],
+  星空帰り道: [
+    "渋谷スクランブル交差点",
+    "センター街入口（宇田川町）",
+    "タワーレコード渋谷店",
+  ],
 };
 
 export type TourOriginPreset = "current" | "station";
@@ -61,6 +70,9 @@ const NEAREST_STATION_BY_TITLE: Record<string, string> = {
   シルクハットパレード: "渋谷駅",
   "Next Flight": "天空橋駅",
   "バチェロレッテは終わらない": "立川駅",
+  "HAPPY PARTY NIGHT": "品川駅",
+  星空帰り道: "渋谷駅",
+  "CONVERSATION FANCY": "渋谷駅",
 };
 
 export function nearestStationForTour(

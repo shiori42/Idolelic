@@ -16,6 +16,7 @@
     "seed:nijimasu": "node scripts/seed-nijimasu.mjs",
     "seed:shirokyan": "node scripts/seed-shirokyan.mjs",
     "seed:kamiyado": "node scripts/seed-kamiyado.mjs",
+    "seed:kamiyado-expand": "node scripts/seed-kamiyado-expand.mjs",
     "seed:himekyun": "node scripts/seed-hime-kyun.mjs",
     "seed:korekoi": "node scripts/seed-kore-koi.mjs",
     "seed:dempagumi": "node scripts/seed-dempagumi.mjs",
