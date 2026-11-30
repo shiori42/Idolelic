@@ -210,8 +210,12 @@ export function TitleTourScreen({
             </p>
             {dayCourse ? (
               <div className="mock-tour-course-chip">
-                <span>{dayCourse.title}</span>
-                <span>{dayCourse.durationLabel}</span>
+                <span className="mock-tour-course-chip-label">
+                  {dayCourse.title}
+                </span>
+                <span className="mock-tour-course-chip-time">
+                  {dayCourse.durationLabel}
+                </span>
               </div>
             ) : null}
           </header>

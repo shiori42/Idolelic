@@ -39,7 +39,9 @@ function TourList({
           <li key={`${tour.group}::${tour.workTitle}`}>
             <Link
               href={`${titlesBase}/${encodeURIComponent(encodeWorkTourId(tour.group, tour.workTitle))}`}
-              className="mock-title-card"
+              className={
+                dayCourse ? "mock-title-card mock-title-card-featured" : "mock-title-card"
+              }
             >
               <div className="mock-title-card-main">
                 <p className="mock-title-card-group">{tour.group}</p>
@@ -100,6 +102,7 @@ export function TitleListScreen({
       <DesignHeader title="曲名から巡る" backHref={homePath} />
       <MockPage className="mock-title-page">
         <section className="mock-title-intro">
+          <p className="mock-title-intro-eyebrow">曲名カタログ</p>
           <h2 className="mock-title-intro-heading">曲を選んで歩く</h2>
           <p className="mock-title-intro-text">
             作品ごとの聖地をまとめて案内します。半日コースとランチがあるタイトルもあります。
