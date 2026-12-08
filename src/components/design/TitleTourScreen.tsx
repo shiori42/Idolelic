@@ -205,7 +205,15 @@ export function TitleTourScreen({
             <h2 className="mock-tour-title">{tour.workTitle}</h2>
             <p className="mock-tour-meta">
               全{orderedSpots.length}か所 · 今回 {selectedCount}か所
-              {walkEstimate ? ` · ${walkEstimate.label}` : ""}
+              {walkEstimate
+                ? travelMode === "walking"
+                  ? ` · ${walkEstimate.label}`
+                  : ` · 直線で約${
+                      walkEstimate.meters < 1000
+                        ? `${walkEstimate.meters}m`
+                        : `${(walkEstimate.meters / 1000).toFixed(1)}km`
+                    }`
+                : ""}
             </p>
             {dayCourse ? (
               <div className="mock-tour-course-chip">
@@ -261,7 +269,7 @@ export function TitleTourScreen({
                     !selected && "mock-itinerary-stop-off",
                   )}
                 >
-                  {legMinutes ? (
+                  {legMinutes && travelMode === "walking" ? (
                     <p className="mock-itinerary-leg">
                       徒歩 約{legMinutes}分
                     </p>
