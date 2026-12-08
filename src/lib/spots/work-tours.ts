@@ -52,6 +52,7 @@ const CURATED_SPOT_ORDER: Record<string, string[]> = {
     "センター街入口（宇田川町）",
     "タワーレコード渋谷店",
   ],
+  ゼンマイ仕掛けの夢: ["小湊鐵道 上総山田駅", "小湊鐵道 光風台駅", "江川海岸"],
 };
 
 export type TourOriginPreset = "current" | "station";
@@ -85,9 +86,38 @@ export function nearestStationForTour(
   const sample = spots[0];
   if (!sample) return null;
   const area = `${sample.prefecture}${sample.address}${sample.name}`;
-  if (area.includes("渋谷")) return "渋谷駅";
-  if (area.includes("旭川")) return "旭川駅";
-  if (area.includes("原宿") || area.includes("神宮前")) return "原宿駅";
+  const byArea: [string, string][] = [
+    ["旭川", "旭川駅"],
+    ["秋葉原", "秋葉原駅"],
+    ["外神田", "秋葉原駅"],
+    ["神宮前", "原宿駅"],
+    ["原宿", "原宿駅"],
+    ["渋谷", "渋谷駅"],
+    ["新宿", "新宿駅"],
+    ["池袋", "池袋駅"],
+    ["上野", "上野駅"],
+    ["品川", "品川駅"],
+    ["お台場", "お台場海浜公園駅"],
+    ["有明", "お台場海浜公園駅"],
+    ["横浜", "横浜駅"],
+    ["中華街", "元町・中華街駅"],
+    ["元町", "元町・中華街駅"],
+    ["北野", "三宮駅"],
+    ["神戸", "三宮駅"],
+    ["浦安", "新浦安駅"],
+    ["天空橋", "天空橋駅"],
+    ["羽田", "天空橋駅"],
+    ["立川", "立川駅"],
+    ["中野", "中野駅"],
+    ["秩父", "西武秩父駅"],
+    ["市原", "五井駅"],
+    ["五井", "五井駅"],
+    ["上総", "五井駅"],
+    ["木更津", "木更津駅"],
+  ];
+  for (const [keyword, station] of byArea) {
+    if (area.includes(keyword)) return station;
+  }
   return null;
 }
 

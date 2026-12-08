@@ -43,6 +43,14 @@ describe("day courses", () => {
     expect(
       findDayCourse("星空帰り道", "神宿")?.suggestedStopNames,
     ).toContain("タワーレコード渋谷店");
+    const zenmai = findDayCourse("ゼンマイ仕掛けの夢", "欅坂46");
+    expect(zenmai?.title).toBe("市原・木更津コース");
+    expect(zenmai?.suggestedStopNames).toEqual([
+      "小湊鐵道 上総山田駅",
+      "小湊鐵道 光風台駅",
+      "江川海岸",
+    ]);
+    expect(zenmai?.lunch.length).toBeGreaterThanOrEqual(5);
   });
 
   it("ランチの地図URLを作れる", () => {

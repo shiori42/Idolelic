@@ -164,6 +164,19 @@ describe("nearestStationForTour", () => {
     expect(nearestStationForTour("僕たちは空を見る")).toBe("渋谷駅");
     expect(nearestStationForTour("HAPPY PARTY NIGHT")).toBe("品川駅");
     expect(nearestStationForTour("星空帰り道")).toBe("渋谷駅");
+    expect(nearestStationForTour("ゼンマイ仕掛けの夢")).toBe("五井駅");
+    expect(
+      nearestStationForTour(
+        "未登録の曲",
+        [
+          spot({
+            id: "aki",
+            name: "秋葉原の店",
+            address: "東京都千代田区外神田1丁目",
+          }),
+        ],
+      ),
+    ).toBe("秋葉原駅");
     expect(nearestStationForTour("世界には愛しかない")).toBe("旭川駅");
     expect(nearestStationForTour("その他")).toBeNull();
   });
